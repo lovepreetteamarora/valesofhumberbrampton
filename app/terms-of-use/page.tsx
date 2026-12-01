@@ -17,11 +17,11 @@ export default function TermsOfUsePage() {
       <SiteHeader />
       <main className="py-16 sm:py-20">
         <div className="article-prose mx-auto max-w-3xl px-5 sm:px-8">
-          <p className="eyebrow text-valley">Legal &amp; Brokerage Disclosure</p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+          <p className="eyebrow text-tp-coral-deep">Legal &amp; Brokerage Disclosure</p>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-tp-ink sm:text-5xl">
             Terms of Use
           </h1>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs text-tp-muted">
             Last reviewed:{" "}
             <time dateTime={DATES.modified}>{formatDate(DATES.modified)}</time>{" "}
             · {SITE_URL}

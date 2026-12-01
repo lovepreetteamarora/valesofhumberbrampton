@@ -21,6 +21,24 @@ import {
   RELATED_COMMUNITIES,
 } from "@/lib/project";
 
+const COLLECTION_ACCENTS = [
+  {
+    badgeBg: "bg-tp-cyan text-tp-obsidian",
+    borderHover: "hover:border-tp-cyan-deep",
+    dot: "bg-tp-cyan ring-tp-cyan-deep/30",
+  },
+  {
+    badgeBg: "bg-tp-coral text-tp-obsidian",
+    borderHover: "hover:border-tp-coral-deep",
+    dot: "bg-tp-coral ring-tp-coral-deep/30",
+  },
+  {
+    badgeBg: "bg-tp-lime text-tp-obsidian",
+    borderHover: "hover:border-tp-olive",
+    dot: "bg-tp-lime ring-tp-olive/40",
+  },
+] as const;
+
 export default function HomePage() {
   const featuredPosts = POSTS.slice(0, 3);
 
@@ -31,7 +49,7 @@ export default function HomePage() {
 
       <main id="top">
         {/* ------------------------------------------------------------ Hero */}
-        <section className="relative isolate overflow-hidden bg-forest text-white">
+        <section className="relative isolate overflow-hidden bg-tp-charcoal text-white">
           <Image
             src="/images/vales-of-the-humber-hero.webp"
             alt="Sunlit rolling green valley hills representing Vales of the Humber in Brampton by Trinity Point"
@@ -42,32 +60,32 @@ export default function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-b from-forest/85 via-forest/72 via-45% to-canopy/55 lg:bg-linear-to-r lg:from-forest/92 lg:via-canopy/75 lg:via-52% lg:to-canopy/35"
+            className="absolute inset-0 -z-10 bg-linear-to-b from-tp-obsidian/84 via-tp-charcoal/70 via-45% to-tp-charcoal/55 lg:bg-linear-to-r lg:from-tp-obsidian/92 lg:via-tp-charcoal/76 lg:via-52% lg:to-tp-charcoal/35"
           />
 
           <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 pb-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-20">
             <div>
-              <p className="inline-flex items-center gap-2.5 rounded-sm border border-meadow/45 bg-canopy/80 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ivory uppercase backdrop-blur-sm">
+              <p className="inline-flex items-center gap-2.5 rounded-none border border-tp-coral/60 bg-tp-obsidian/80 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-tp-coral uppercase backdrop-blur-sm">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-meadow"
+                  className="h-2 w-2 rounded-full bg-tp-coral"
                 />
                 {PROJECT.status}
               </p>
 
               <h1 className="mt-6 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Vales of the Humber{" "}
-                <span className="block font-normal italic text-meadow">
+                <span className="block font-normal italic text-tp-cyan">
                   Brampton by Trinity Point
                 </span>
               </h1>
 
-              <p className="mt-5 font-serif text-2xl leading-snug text-ivory sm:text-3xl">
+              <p className="mt-5 font-serif text-2xl leading-snug text-tp-lime sm:text-3xl">
                 42′, 45′ &amp; 47′ Single-Detached Homes at Countryside &amp;
                 McVean.
               </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/88">
                 A new executive collection of wide-lot single-detached homes is
                 coming soon to Vales of the Humber in northeast Brampton —
                 surrounded by parks, ravines, and green spaces just minutes from
@@ -77,14 +95,14 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#collections"
-                  className="inline-flex items-center gap-2 rounded-sm border border-ivory bg-forest/55 px-6 py-3.5 text-xs font-bold tracking-[0.14em] text-ivory uppercase transition-colors hover:bg-ivory hover:text-forest"
+                  className="inline-flex items-center gap-2 rounded-none bg-tp-cyan px-6 py-3.5 text-xs font-bold tracking-[0.14em] text-tp-obsidian uppercase transition-colors hover:bg-tp-cyan-hover"
                 >
                   <span>Explore 42′, 45′ &amp; 47′ Lots</span>
                   <span aria-hidden="true">↓</span>
                 </a>
                 <Link
                   href="/location"
-                  className="inline-flex items-center gap-2 rounded-sm border border-meadow/70 bg-forest/45 px-6 py-3.5 text-xs font-bold tracking-[0.14em] text-meadow uppercase backdrop-blur-sm transition-colors hover:border-meadow hover:bg-meadow hover:text-forest"
+                  className="inline-flex items-center gap-2 rounded-none border border-tp-coral bg-tp-obsidian/55 px-6 py-3.5 text-xs font-bold tracking-[0.14em] text-tp-coral uppercase backdrop-blur-sm transition-colors hover:bg-tp-coral hover:text-tp-obsidian"
                 >
                   <span>Explore Location &amp; Transit</span>
                   <span aria-hidden="true">↗</span>
@@ -102,7 +120,7 @@ export default function HomePage() {
                 variant="dark"
                 compact
                 formName="hero"
-                heading="Register for VIP Release Access"
+                heading="Stay in the loop."
                 subheading="Get Trinity Point’s 42′, 45′ & 47′ floor plans, site plan, and first-release pricing from Team Arora the moment they launch."
               />
             </div>
@@ -112,48 +130,48 @@ export default function HomePage() {
         {/* -------------------------------------------- Key Facts */}
         <section
           aria-label="Vales of the Humber key facts"
-          className="border-b border-valley/20 bg-mist text-forest"
+          className="border-b border-tp-stone bg-tp-mist text-tp-ink"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-forest/15 px-5 py-7 sm:grid-cols-2 sm:divide-y-0 sm:px-8 lg:grid-cols-4 lg:divide-x">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-tp-stone px-5 py-7 sm:grid-cols-2 sm:divide-y-0 sm:px-8 lg:grid-cols-4 lg:divide-x">
             {KEY_FACTS.map((fact) => (
               <div
                 key={fact.label}
                 className="py-3 sm:px-5 lg:py-1 lg:first:pl-0 lg:last:pr-0"
               >
-                <p className="eyebrow text-valley">{fact.label}</p>
-                <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-forest sm:text-3xl">
+                <p className="eyebrow text-tp-coral-deep">{fact.label}</p>
+                <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-tp-ink sm:text-3xl">
                   {fact.value}
                 </p>
-                <p className="mt-1 text-xs text-forest/80">{fact.detail}</p>
+                <p className="mt-1 text-xs text-tp-muted">{fact.detail}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* ------------------------------------------------ Community Overview */}
-        <section id="overview" className="py-20 sm:py-24">
+        <section id="overview" className="bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
             <div>
-              <p className="eyebrow text-valley">
-                Discover Vales of the Humber
+              <p className="eyebrow text-tp-coral-deep">
+                Brampton · Detached · Coming Soon
               </p>
-              <h2 className="mt-3 font-serif text-4xl font-semibold leading-[1.06] text-ink sm:text-5xl lg:text-6xl">
+              <h2 className="mt-3 font-serif text-4xl font-semibold leading-[1.06] text-tp-ink sm:text-5xl lg:text-6xl">
                 Executive valley living where Brampton, Bolton &amp; Vaughan
                 meet.
               </h2>
-              <p className="mt-5 text-sm text-muted">
+              <p className="mt-5 text-sm text-tp-muted">
                 Checked against Trinity Point’s official Vales of the Humber
                 release page on {DATES.checkedLabel}.
               </p>
             </div>
 
             <div className="space-y-5">
-              <p className="font-serif text-2xl leading-relaxed text-ink sm:text-3xl">
+              <p className="font-serif text-2xl leading-relaxed text-tp-ink sm:text-3xl">
                 Wide 42′, 45′ and 47′ detached lots tucked beside the West
                 Humber River Valley — minutes from Gore Meadows, Highway 427,
                 and Highway 407.
               </p>
-              <p className="text-base leading-relaxed text-muted">
+              <p className="text-base leading-relaxed text-tp-muted">
                 <strong>Vales of the Humber by Trinity Point</strong> brings a
                 highly anticipated release of{" "}
                 <strong>42′, 45′ and 47′ single-detached homes</strong> to{" "}
@@ -163,7 +181,7 @@ export default function HomePage() {
                 immediate connections to the urban amenities of Brampton,
                 Bolton, and Vaughan.
               </p>
-              <p className="text-base leading-relaxed text-muted">
+              <p className="text-base leading-relaxed text-tp-muted">
                 Because Trinity Point has not yet publicly published official
                 pricing, individual model floor plans, or deposit milestones,
                 registering early with <strong>{CONTACT.team}</strong> gives you
@@ -174,7 +192,7 @@ export default function HomePage() {
                   href={RELATED_COMMUNITIES[1].url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-valley underline underline-offset-4 hover:text-canopy"
+                  className="font-semibold text-tp-cyan-deep underline underline-offset-4 hover:text-tp-coral-deep"
                 >
                   Navera at Mayfield Village
                 </a>{" "}
@@ -183,7 +201,7 @@ export default function HomePage() {
                   href={RELATED_COMMUNITIES[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-valley underline underline-offset-4 hover:text-canopy"
+                  className="font-semibold text-tp-cyan-deep underline underline-offset-4 hover:text-tp-coral-deep"
                 >
                   Orchard Park by Caivan
                 </a>
@@ -192,13 +210,13 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-6 pt-2">
                 <a
                   href="#register"
-                  className="inline-flex items-center gap-1.5 border-b-2 border-valley pb-1 text-sm font-bold text-valley transition-colors hover:border-canopy hover:text-canopy"
+                  className="inline-flex items-center gap-1.5 border-b-2 border-tp-cyan-deep pb-1 text-sm font-bold text-tp-cyan-deep transition-colors hover:border-tp-coral-deep hover:text-tp-coral-deep"
                 >
                   Join VIP release alerts ↗
                 </a>
                 <Link
                   href="/blog/vales-of-the-humber-brampton-trinity-point-buyers-guide"
-                  className="inline-flex items-center gap-1.5 border-b border-muted/50 pb-1 text-sm font-semibold text-ink transition-colors hover:border-valley hover:text-valley"
+                  className="inline-flex items-center gap-1.5 border-b border-tp-slate/50 pb-1 text-sm font-semibold text-tp-ink transition-colors hover:border-tp-coral-deep hover:text-tp-coral-deep"
                 >
                   Read the complete buyer’s guide ↗
                 </Link>
@@ -208,7 +226,7 @@ export default function HomePage() {
         </section>
 
         {/* ------------------------------------ Full-bleed Streetscape Showcase Banner */}
-        <section className="relative isolate min-h-[460px] overflow-hidden bg-valley sm:min-h-[540px]">
+        <section className="relative isolate min-h-[460px] overflow-hidden bg-tp-charcoal sm:min-h-[540px]">
           <Image
             src="/images/vales-streetscape-concept.jpg"
             alt="Illustrative executive brick and stone single-detached homes lining a tree-canopied crescent street in northeast Brampton"
@@ -218,11 +236,11 @@ export default function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-forest/65 via-forest/20 to-transparent"
+            className="absolute inset-0 bg-linear-to-t from-tp-obsidian/70 via-tp-obsidian/20 to-transparent"
           />
           <div className="relative mx-auto flex min-h-[460px] max-w-7xl items-end px-5 py-10 sm:min-h-[540px] sm:px-8">
-            <div className="max-w-lg rounded-sm bg-canopy/92 p-7 text-white shadow-2xl backdrop-blur-sm sm:p-10">
-              <p className="eyebrow text-meadow">
+            <div className="max-w-lg rounded-none border-l-4 border-tp-coral bg-tp-charcoal/92 p-7 text-white shadow-2xl backdrop-blur-sm sm:p-10">
+              <p className="eyebrow text-tp-coral">
                 Northeast Brampton Executive Enclave
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
@@ -233,7 +251,7 @@ export default function HomePage() {
                 library afternoons at Gore Meadows Community Centre, and smooth
                 highway links east into Vaughan or north to Bolton.
               </p>
-              <p className="mt-4 text-[11px] text-sage">
+              <p className="mt-4 text-[11px] text-tp-stone/85">
                 Illustrative executive detached streetscape concept. Official
                 Trinity Point renderings will be published upon launch.
               </p>
@@ -242,16 +260,18 @@ export default function HomePage() {
         </section>
 
         {/* -------------------------------------------- Home Collections (42', 45', 47') */}
-        <section id="collections" className="bg-mist py-20 sm:py-24">
+        <section id="collections" className="bg-tp-mist py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="eyebrow text-valley">Confirmed Lot Frontages</p>
-                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+                <p className="eyebrow text-tp-coral-deep">
+                  Confirmed Lot Frontages
+                </p>
+                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                   42′, 45′ &amp; 47′ Single-Detached Homes coming soon.
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-muted">
+              <p className="max-w-md text-sm leading-relaxed text-tp-muted">
                 Exact model names, square footages, elevations, and starting
                 prices will be confirmed at Trinity Point’s release. Select your
                 preferred lot width below to receive launch materials first.
@@ -259,64 +279,71 @@ export default function HomePage() {
             </div>
 
             <div className="mt-12 grid gap-7 lg:grid-cols-3">
-              {HOME_COLLECTIONS.map((col) => (
-                <article
-                  key={col.id}
-                  className="flex flex-col justify-between rounded-sm border border-valley/20 bg-white p-7 shadow-sm transition-colors hover:border-valley sm:p-8"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-block rounded-sm bg-canopy px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-meadow uppercase">
-                        {col.badge}
-                      </span>
-                      <span className="font-serif text-3xl font-bold text-valley">
-                        {col.lotWidth}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-serif text-3xl font-semibold text-ink">
-                      {col.name}
-                    </h3>
-                    <p className="mt-2 font-serif text-lg italic text-valley">
-                      {col.headline}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted">
-                      {col.description}
-                    </p>
-
-                    <div className="mt-6 border-t border-valley/15 pt-5">
-                      <p className="eyebrow text-valley">Best Suited For</p>
-                      <p className="mt-1 text-sm font-medium text-ink">
-                        {col.idealFor}
-                      </p>
-                    </div>
-
-                    <ul className="mt-5 space-y-2.5">
-                      {col.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm text-muted"
+              {HOME_COLLECTIONS.map((col, idx) => {
+                const accent = COLLECTION_ACCENTS[idx % COLLECTION_ACCENTS.length];
+                return (
+                  <article
+                    key={col.id}
+                    className={`flex flex-col justify-between rounded-none border border-tp-stone bg-white p-7 shadow-sm transition-colors sm:p-8 ${accent.borderHover}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span
+                          className={`inline-block rounded-none px-3 py-1 text-[10px] font-bold tracking-[0.16em] uppercase ${accent.badgeBg}`}
                         >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-meadow ring-2 ring-valley"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          {col.badge}
+                        </span>
+                        <span className="font-serif text-3xl font-bold text-tp-ink">
+                          {col.lotWidth}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-serif text-3xl font-semibold text-tp-ink">
+                        {col.name}
+                      </h3>
+                      <p className="mt-2 font-serif text-lg italic text-tp-cyan-deep">
+                        {col.headline}
+                      </p>
+                      <p className="mt-4 text-sm leading-relaxed text-tp-muted">
+                        {col.description}
+                      </p>
 
-                  <div className="mt-8 border-t border-valley/15 pt-6">
-                    <a
-                      href="#register"
-                      className="inline-flex w-full items-center justify-between gap-2 rounded-sm bg-valley px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-canopy"
-                    >
-                      <span>Request {col.lotWidth} Release Package</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+                      <div className="mt-6 border-t border-tp-stone pt-5">
+                        <p className="eyebrow text-tp-coral-deep">
+                          Best Suited For
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-tp-ink">
+                          {col.idealFor}
+                        </p>
+                      </div>
+
+                      <ul className="mt-5 space-y-2.5">
+                        {col.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-tp-muted"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ring-2 ${accent.dot}`}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-8 border-t border-tp-stone pt-6">
+                      <a
+                        href="#register"
+                        className="inline-flex w-full items-center justify-between gap-2 rounded-none bg-tp-cyan px-5 py-3 text-xs font-bold tracking-[0.14em] text-tp-obsidian uppercase transition-colors hover:bg-tp-cyan-hover"
+                      >
+                        <span>Request {col.lotWidth} Release Package</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -324,51 +351,61 @@ export default function HomePage() {
         <BuyerResources />
 
         {/* -------------------------------------------- Why Vales of the Humber Pillars */}
-        <section className="py-20 sm:py-24">
+        <section className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-2xl">
-              <p className="eyebrow text-valley">
+              <p className="eyebrow text-tp-cyan-deep">
                 Why Brampton &amp; Vaughan Buyers Are Watching
               </p>
-              <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+              <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                 Four reasons Vales of the Humber stands apart in Peel Region.
               </h2>
             </div>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {BUYER_PILLARS.map((pillar) => (
-                <div
-                  key={pillar.eyebrow}
-                  className="rounded-sm border-t-4 border-valley bg-white p-6 shadow-sm"
-                >
-                  <p className="eyebrow text-valley">{pillar.eyebrow}</p>
-                  <h3 className="mt-3 font-serif text-2xl font-semibold text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {pillar.body}
-                  </p>
-                </div>
-              ))}
+              {BUYER_PILLARS.map((pillar, i) => {
+                const topBorder = [
+                  "border-tp-coral",
+                  "border-tp-cyan",
+                  "border-tp-lime",
+                  "border-tp-slate",
+                ][i % 4];
+                return (
+                  <div
+                    key={pillar.eyebrow}
+                    className={`rounded-none border border-tp-stone border-t-4 ${topBorder} bg-white p-6 shadow-sm`}
+                  >
+                    <p className="eyebrow text-tp-cyan-deep">
+                      {pillar.eyebrow}
+                    </p>
+                    <h3 className="mt-3 font-serif text-2xl font-semibold text-tp-ink">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-tp-muted">
+                      {pillar.body}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* ------------------------------------ Location & Corridor Map Explorer */}
-        <section id="location" className="bg-mist py-20 sm:py-24">
+        <section id="location" className="bg-tp-mist py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="eyebrow text-valley">
+                <p className="eyebrow text-tp-coral-deep">
                   {ADDRESS.intersection} · {ADDRESS.municipality}
                 </p>
-                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                   Location, highways, Gore Meadows &amp; area directory.
                 </h2>
               </div>
               <Link
                 href="/location"
-                className="inline-flex items-center gap-1.5 border-b-2 border-valley pb-1 text-sm font-bold text-valley transition-colors hover:border-canopy hover:text-canopy"
+                className="inline-flex items-center gap-1.5 border-b-2 border-tp-cyan-deep pb-1 text-sm font-bold text-tp-cyan-deep transition-colors hover:border-tp-coral-deep hover:text-tp-coral-deep"
               >
                 Open full Countryside &amp; McVean location guide ↗
               </Link>
@@ -379,14 +416,14 @@ export default function HomePage() {
         </section>
 
         {/* -------------------------------------------- About Trinity Point Developments */}
-        <section id="builder" className="bg-canopy py-20 text-white sm:py-24">
+        <section id="builder" className="bg-tp-charcoal py-20 text-white sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div className="border-l-4 border-meadow pl-6">
-              <p className="eyebrow text-meadow">The Builder</p>
+            <div className="border-l-4 border-tp-coral pl-6">
+              <p className="eyebrow text-tp-coral">The Builder</p>
               <p className="mt-3 font-serif text-4xl tracking-[0.12em] text-white uppercase sm:text-6xl">
                 TRINITY POINT
               </p>
-              <p className="mt-3 text-xs tracking-wider text-sage uppercase">
+              <p className="mt-3 text-xs tracking-wider text-tp-cyan uppercase">
                 Greenpark Group Division · HCRA Licensed · Tarion Backed
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -399,7 +436,7 @@ export default function HomePage() {
                 ].map((value) => (
                   <span
                     key={value}
-                    className="rounded-sm border border-meadow/35 bg-forest/60 px-2.5 py-1 text-[11px] font-medium text-meadow"
+                    className="rounded-none border border-tp-lime/45 bg-tp-obsidian/65 px-2.5 py-1 text-[11px] font-medium text-tp-lime"
                   >
                     {value}
                   </span>
@@ -435,7 +472,7 @@ export default function HomePage() {
                   href={PROJECT.officialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border-b border-meadow pb-1 text-sm font-semibold text-meadow transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 border-b border-tp-cyan pb-1 text-sm font-semibold text-tp-cyan transition-colors hover:text-tp-coral"
                 >
                   View Trinity Point’s official Vales of the Humber page ↗
                 </a>
@@ -445,18 +482,18 @@ export default function HomePage() {
         </section>
 
         {/* --------------------------- Cross-Links: Sister Team Arora Communities */}
-        <section id="communities" className="py-20 sm:py-24">
+        <section id="communities" className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="eyebrow text-valley">
+                <p className="eyebrow text-tp-coral-deep">
                   Compare GTA West Pre-Construction Communities
                 </p>
-                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                   Also exploring Caledon, Brampton, Oakville, or Mississauga?
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-muted">
+              <p className="max-w-md text-sm leading-relaxed text-tp-muted">
                 Compare Vales of the Humber Brampton side by side with our
                 sister pre-construction portals — including Orchard Park by
                 Caivan, Navera at Mayfield Village, Five Oaks Oakville, and Aura
@@ -468,41 +505,41 @@ export default function HomePage() {
               {RELATED_COMMUNITIES.map((item) => (
                 <article
                   key={item.canonicalUrl}
-                  className="flex flex-col justify-between rounded-sm border border-valley/20 bg-white p-6 shadow-sm transition-all hover:border-valley hover:shadow-md"
+                  className="flex flex-col justify-between rounded-none border border-tp-stone bg-white p-6 shadow-sm transition-all hover:border-tp-cyan-deep hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-sm bg-mist px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-valley uppercase">
+                      <span className="rounded-none bg-tp-lime/55 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-tp-obsidian uppercase">
                         {item.city}
                       </span>
-                      <span className="text-xs font-medium text-muted">
+                      <span className="text-xs font-medium text-tp-muted">
                         {item.builder}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-serif text-2xl font-semibold text-ink">
+                    <h3 className="mt-4 font-serif text-2xl font-semibold text-tp-ink">
                       {item.name}
                     </h3>
-                    <p className="mt-1 text-xs font-semibold text-valley">
+                    <p className="mt-1 text-xs font-semibold text-tp-coral-deep">
                       {item.intersection} · {item.homeTypes}
                     </p>
-                    <p className="mt-3.5 text-sm leading-relaxed text-muted">
+                    <p className="mt-3.5 text-sm leading-relaxed text-tp-muted">
                       {item.highlight}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-col gap-3 border-t border-valley/15 pt-5">
+                  <div className="mt-6 flex flex-col gap-3 border-t border-tp-stone pt-5">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-between rounded-sm bg-canopy px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-meadow uppercase transition-colors hover:bg-valley hover:text-white"
+                      className="inline-flex items-center justify-between rounded-none bg-tp-charcoal px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-tp-cyan uppercase transition-colors hover:bg-tp-cyan hover:text-tp-obsidian"
                     >
                       <span>{item.ctaLabel}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
                     <Link
                       href={`/blog/${item.comparisonSlug}`}
-                      className="text-xs font-semibold text-valley underline underline-offset-4 hover:text-canopy"
+                      className="text-xs font-semibold text-tp-cyan-deep underline underline-offset-4 hover:text-tp-coral-deep"
                     >
                       Compare Vales vs. {item.name} →
                     </Link>
@@ -514,20 +551,20 @@ export default function HomePage() {
         </section>
 
         {/* -------------------------------------------- Vales of the Humber Blog & Buyer Guides */}
-        <section id="blog" className="bg-mist py-20 sm:py-24">
+        <section id="blog" className="bg-tp-mist py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="eyebrow text-valley">
+                <p className="eyebrow text-tp-coral-deep">
                   The Vales of the Humber Journal
                 </p>
-                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+                <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                   Brampton buyer guides &amp; community comparisons.
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 border-b-2 border-valley pb-1 text-sm font-bold text-valley transition-colors hover:border-canopy hover:text-canopy"
+                className="inline-flex items-center gap-1.5 border-b-2 border-tp-cyan-deep pb-1 text-sm font-bold text-tp-cyan-deep transition-colors hover:border-tp-coral-deep hover:text-tp-coral-deep"
               >
                 Explore all {POSTS.length} guides &amp; articles ↗
               </Link>
@@ -542,14 +579,14 @@ export default function HomePage() {
         </section>
 
         {/* ------------------------------------------------ FAQ Section */}
-        <section id="faq" className="py-20 sm:py-24">
+        <section id="faq" className="bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <p className="eyebrow text-valley">Clear, Honest Answers</p>
-              <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+              <p className="eyebrow text-tp-coral-deep">Clear, Honest Answers</p>
+              <h2 className="mt-2 font-serif text-4xl font-semibold leading-tight text-tp-ink sm:text-5xl">
                 Vales of the Humber Brampton FAQ.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
+              <p className="mt-4 text-sm leading-relaxed text-tp-muted">
                 Factual answers grounded in Trinity Point’s published Vales of
                 the Humber overview and northeast Brampton area data — without
                 invented pricing or unverified promises.
@@ -557,7 +594,7 @@ export default function HomePage() {
               <div className="mt-6">
                 <a
                   href="#register"
-                  className="inline-flex items-center gap-1.5 border-b-2 border-valley pb-1 text-sm font-bold text-valley hover:text-canopy"
+                  className="inline-flex items-center gap-1.5 border-b-2 border-tp-cyan-deep pb-1 text-sm font-bold text-tp-cyan-deep hover:border-tp-coral-deep hover:text-tp-coral-deep"
                 >
                   Have a specific question? Ask Team Arora ↗
                 </a>
@@ -568,26 +605,26 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ------------------------------------ Final Valley Green Registration Band */}
+        {/* ------------------------------------ Final Registration Band (Trinity Point Dark Slate + Coral/Cyan) */}
         <section
           id="register"
-          className="scroll-mt-20 bg-valley py-20 text-white sm:py-24"
+          className="scroll-mt-20 border-t-4 border-tp-coral bg-tp-charcoal py-20 text-white sm:py-24"
         >
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div>
-              <p className="eyebrow text-meadow">VIP First-Release Priority</p>
+              <p className="eyebrow text-tp-coral">VIP First-Release Priority</p>
               <h2 className="mt-3 font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Register for Vales of the Humber Brampton.
+                Stay in the loop for Vales of the Humber Brampton.
               </h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90">
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/88">
                 Tell Team Arora whether you are targeting a 42′, 45′ or 47′
                 single-detached home at Countryside &amp; McVean. We will send
                 you official Trinity Point floor plans, price lists, site plans,
                 deposit schedules, and release incentives as soon as they launch.
               </p>
 
-              <div className="mt-8 space-y-2 border-t border-white/25 pt-6 text-sm">
-                <p className="font-semibold text-meadow">
+              <div className="mt-8 space-y-2 border-t border-white/20 pt-6 text-sm">
+                <p className="font-semibold text-tp-lime">
                   {CONTACT.agent} · {CONTACT.team}
                 </p>
                 <p className="text-white/80">{CONTACT.brokerage}</p>
@@ -595,7 +632,7 @@ export default function HomePage() {
                   Direct:{" "}
                   <TrackedPhoneLink
                     placement="register_section"
-                    className="font-bold text-meadow underline underline-offset-4"
+                    className="font-bold text-tp-cyan underline underline-offset-4 hover:text-tp-coral"
                   >
                     {CONTACT.phoneDisplay}
                   </TrackedPhoneLink>
@@ -604,7 +641,7 @@ export default function HomePage() {
                   Email:{" "}
                   <a
                     href={`mailto:${CONTACT.email}`}
-                    className="underline underline-offset-4 hover:text-meadow"
+                    className="underline underline-offset-4 hover:text-tp-cyan"
                   >
                     {CONTACT.email}
                   </a>

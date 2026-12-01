@@ -38,7 +38,7 @@ const defaultDescription =
   "Vales of the Humber by Trinity Point is bringing 42′, 45′ & 47′ single-detached homes to Countryside & McVean in Brampton. Request VIP floor plans, price lists, site plans and deposit details from Team Arora.";
 
 export const viewport: Viewport = {
-  themeColor: "#172B1C",
+  themeColor: "#F69371",
   width: "device-width",
   initialScale: 1,
 };
@@ -120,7 +120,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${jakarta.variable} ${cormorant.variable}`}
     >
-      <body className="min-h-screen bg-paper text-ink antialiased">
+      <body className="min-h-screen bg-tp-paper text-tp-ink antialiased">
         <GoogleTagManagerNoScript />
         <GoogleTracking />
         <a className="skip-link" href="#main-content">

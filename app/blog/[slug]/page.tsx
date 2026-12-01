@@ -114,13 +114,13 @@ function renderBlock(block: PostBlock, idx: number) {
       return (
         <ul
           key={idx}
-          className="my-5 space-y-3 pl-1 text-base leading-relaxed text-muted"
+          className="my-5 space-y-3 pl-1 text-base leading-relaxed text-tp-muted"
         >
           {block.items.map((item, i) => (
             <li key={i} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-valley"
+                className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tp-coral"
               />
               <span>{renderRichParagraph(item)}</span>
             </li>
@@ -131,10 +131,10 @@ function renderBlock(block: PostBlock, idx: number) {
       return (
         <aside
           key={idx}
-          className="my-7 rounded-sm border-l-4 border-valley bg-mist p-5"
+          className="my-7 rounded-none border-l-4 border-tp-coral bg-tp-mist p-5"
         >
-          <p className="eyebrow text-valley">{block.title}</p>
-          <p className="!mt-2 !mb-0 text-sm leading-relaxed text-ink">
+          <p className="eyebrow text-tp-coral-deep">{block.title}</p>
+          <p className="!mt-2 !mb-0 text-sm leading-relaxed text-tp-ink">
             {block.text}
           </p>
         </aside>
@@ -146,16 +146,16 @@ function renderBlock(block: PostBlock, idx: number) {
           role="region"
           tabIndex={0}
           aria-labelledby={`article-table-caption-${idx}`}
-          className="my-7 overflow-x-auto rounded-sm border border-valley/20 bg-white"
+          className="my-7 overflow-x-auto rounded-none border border-tp-stone bg-white"
         >
           <table className="w-full min-w-[540px] border-collapse text-left text-sm">
             <caption
               id={`article-table-caption-${idx}`}
-              className="border-b border-valley/15 bg-mist/70 px-4 py-3 text-left text-xs font-semibold text-muted"
+              className="border-b border-tp-stone bg-tp-mist px-4 py-3 text-left text-xs font-semibold text-tp-muted"
             >
               {block.caption}
             </caption>
-            <thead className="bg-canopy text-white">
+            <thead className="bg-tp-charcoal text-white">
               <tr>
                 {block.headers.map((header) => (
                   <th
@@ -168,14 +168,14 @@ function renderBlock(block: PostBlock, idx: number) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-valley/15">
+            <tbody className="divide-y divide-tp-stone">
               {block.rows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-paper">
+                <tr key={rIdx} className="hover:bg-tp-mist/50">
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
                       className={`px-4 py-3.5 align-top ${
-                        cIdx === 0 ? "font-semibold text-ink" : "text-muted"
+                        cIdx === 0 ? "font-semibold text-tp-ink" : "text-tp-muted"
                       }`}
                     >
                       {cell}
@@ -190,7 +190,7 @@ function renderBlock(block: PostBlock, idx: number) {
     case "image":
       return (
         <figure key={idx} className="my-8">
-          <div className="overflow-hidden rounded-sm border border-valley/15 bg-mist">
+          <div className="overflow-hidden border border-tp-stone bg-tp-mist">
             <Image
               src={block.src}
               alt={block.alt}
@@ -200,7 +200,7 @@ function renderBlock(block: PostBlock, idx: number) {
               className="h-auto w-full"
             />
           </div>
-          <figcaption className="mt-2.5 text-xs leading-relaxed text-muted">
+          <figcaption className="mt-2.5 text-xs leading-relaxed text-tp-muted">
             {block.caption}
           </figcaption>
         </figure>
@@ -229,21 +229,21 @@ export default async function BlogPostPage({
 
       <main>
         {/* Article Hero */}
-        <header className="bg-canopy py-14 text-white sm:py-20">
+        <header className="bg-tp-charcoal py-14 text-white sm:py-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-sage">
-              <Link href="/" className="hover:text-meadow">
+            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-tp-stone">
+              <Link href="/" className="hover:text-tp-cyan">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <Link href="/blog" className="hover:text-meadow">
+              <Link href="/blog" className="hover:text-tp-cyan">
                 Blog &amp; Guides
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
               <span className="text-white/80">{post.category}</span>
             </nav>
 
-            <span className="inline-block rounded-sm bg-meadow px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-forest uppercase">
+            <span className="inline-block rounded-none bg-tp-coral px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-tp-obsidian uppercase">
               {post.category}
             </span>
 
@@ -255,7 +255,7 @@ export default async function BlogPostPage({
               {post.description}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-xs text-sage">
+            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-xs text-tp-stone">
               <span>By {CONTACT.team}</span>
               <span aria-hidden="true">·</span>
               <time dateTime={post.publishedAt}>
@@ -268,10 +268,10 @@ export default async function BlogPostPage({
         </header>
 
         {/* Article Body + Sticky Sidebar */}
-        <section className="py-14 sm:py-16">
+        <section className="bg-white py-14 sm:py-16">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
             <article className="article-prose max-w-3xl">
-              <div className="mb-8 overflow-hidden rounded-sm border border-valley/15 bg-mist">
+              <div className="mb-8 overflow-hidden border border-tp-stone bg-tp-mist">
                 <Image
                   src={post.image}
                   alt={post.imageAlt}
@@ -286,15 +286,15 @@ export default async function BlogPostPage({
               {headings.length > 0 && (
                 <nav
                   aria-label="In this guide"
-                  className="mb-8 rounded-sm border border-valley/20 bg-white p-5"
+                  className="mb-8 rounded-none border border-tp-stone bg-tp-mist/60 p-5"
                 >
-                  <p className="eyebrow text-valley">In this guide</p>
+                  <p className="eyebrow text-tp-coral-deep">In this guide</p>
                   <ol className="mt-3 space-y-2 text-sm">
                     {headings.map((h) => (
                       <li key={h.id}>
                         <a
                           href={`#${h.id}`}
-                          className="!font-medium !text-ink !no-underline hover:!text-valley hover:!underline"
+                          className="!font-medium !text-tp-ink !no-underline hover:!text-tp-cyan-deep hover:!underline"
                         >
                           {h.text}
                         </a>
@@ -306,7 +306,7 @@ export default async function BlogPostPage({
 
               {post.body.map((block, idx) => renderBlock(block, idx))}
 
-              <p className="mt-10 border-t border-valley/15 pt-6 text-xs leading-relaxed text-muted">
+              <p className="mt-10 border-t border-tp-stone pt-6 text-xs leading-relaxed text-tp-muted">
                 Independent real estate guide prepared by {CONTACT.team} (
                 {CONTACT.brokerage}) for {PROJECT.longName}. Prices, releases,
                 and community specifications are set by Trinity Point
@@ -323,8 +323,10 @@ export default async function BlogPostPage({
                 subheading="Register with Team Arora for VIP updates when Trinity Point releases 42′, 45′ & 47′ detached homes in Brampton."
               />
 
-              <div className="rounded-sm border border-valley/20 bg-white p-5">
-                <p className="eyebrow text-valley">Explore Sister Communities</p>
+              <div className="rounded-none border border-tp-stone bg-white p-5">
+                <p className="eyebrow text-tp-coral-deep">
+                  Explore Sister Communities
+                </p>
                 <ul className="mt-3 space-y-2.5 text-sm">
                   {RELATED_COMMUNITIES.map((community) => (
                     <li key={community.canonicalUrl}>
@@ -332,7 +334,7 @@ export default async function BlogPostPage({
                         href={community.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-ink hover:text-valley"
+                        className="font-semibold text-tp-ink hover:text-tp-cyan-deep"
                       >
                         {community.name} ({community.city}) ↗
                       </a>
@@ -345,18 +347,18 @@ export default async function BlogPostPage({
         </section>
 
         {/* Related Posts */}
-        <section className="bg-mist py-16 sm:py-20">
+        <section className="bg-tp-mist py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow text-valley">Continue Reading</p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                <p className="eyebrow text-tp-coral-deep">Continue Reading</p>
+                <h2 className="mt-2 font-serif text-3xl font-semibold text-tp-ink sm:text-4xl">
                   More Vales of the Humber &amp; GTA Buyer Guides
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="text-sm font-bold text-valley underline underline-offset-4 hover:text-canopy"
+                className="text-sm font-bold text-tp-cyan-deep underline underline-offset-4 hover:text-tp-coral-deep"
               >
                 All articles ↗
               </Link>

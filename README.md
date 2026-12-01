@@ -4,12 +4,12 @@ SEO-focused Next.js App Router landing page & pre-construction buyer blog for **
 
 ## Brand & Visual System
 
-Styled directly around Trinity Point’s green/chartreuse Vales of the Humber palette:
-- **Valley Green (Primary)**: `#2E5A36` / `#23472A`
-- **Deep Canopy & Forest**: `#172B1C` / `#0E1C12`
-- **Trinity Point Chartreuse Accent**: `#D5E386` / `#E3EE9F`
-- **Humber River Sky Accent**: `#78C9D8`
-- **Botanical Sage & Warm Paper**: `#BAC9B5`, `#EEF3EA`, `#F8FAF5`
+Styled directly around Trinity Point’s official palette on `trinitypoint.com/communities/vales-of-the-humber`:
+- **Trinity Point Primary Aqua Cyan (`--primary`)**: `#78C9D8` (hover `#50B9CD`, deep `#176270`)
+- **Trinity Point Secondary Coral (`--secondary`)**: `#F69371` (hover `#F36F41`, deep `#B84723`)
+- **Trinity Point Chartreuse (`--yellow`)**: `#D5E386` (hover `#C7D95D`, olive `#6F7646`)
+- **Trinity Point Slate & Charcoal (`--dark`)**: `#747B78` / `#252B29` / `#181D1B`
+- **Architectural Light Grey & Gallery White (`--light`)**: `#D9D9D8`, `#F2F4F3`, `#FFFFFF`
 
 ## Shared Navera Google Sheets Lead Intake
 

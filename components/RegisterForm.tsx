@@ -27,7 +27,7 @@ export function RegisterForm({
   compact = false,
   formName = "register",
   headingId,
-  heading = "Get Vales of the Humber Floor Plans & Pricing",
+  heading = "Stay in the loop.",
   subheading = "Register with Team Arora for VIP alerts the moment Trinity Point releases 42′, 45′ & 47′ floor plans and first-release pricing.",
   defaultInterest = "",
   requestedResource,
@@ -43,16 +43,16 @@ export function RegisterForm({
   const dark = variant === "dark";
 
   const wrapperClass = dark
-    ? "rounded-sm border border-white/20 bg-canopy/92 p-6 text-white shadow-2xl backdrop-blur-md sm:p-8"
-    : "rounded-sm border border-valley/20 bg-white p-6 text-ink shadow-sm sm:p-8";
+    ? "rounded-none border border-tp-cyan/35 bg-tp-charcoal/94 p-6 text-white shadow-2xl backdrop-blur-md sm:p-8"
+    : "rounded-none border border-tp-stone bg-white p-6 text-tp-ink shadow-sm sm:p-8";
 
   const labelClass = dark
     ? "mb-1.5 block text-xs font-medium tracking-wide text-white/90"
-    : "mb-1.5 block text-xs font-semibold tracking-wide text-muted";
+    : "mb-1.5 block text-xs font-semibold tracking-wide text-tp-muted";
 
   const inputClass = dark
-    ? "w-full rounded-sm border border-white/25 bg-forest/75 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 transition-colors focus:border-meadow focus:outline-none"
-    : "w-full rounded-sm border border-valley/25 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-valley focus:outline-none";
+    ? "w-full rounded-none border border-white/25 bg-tp-obsidian/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 transition-colors focus:border-tp-cyan focus:outline-none"
+    : "w-full rounded-none border border-tp-stone bg-tp-mist/60 px-3.5 py-2.5 text-sm text-tp-ink placeholder:text-tp-muted/60 transition-colors focus:border-tp-cyan-deep focus:outline-none";
 
   function handleFormInteraction() {
     if (!startedRef.current) {
@@ -153,7 +153,7 @@ export function RegisterForm({
       aria-labelledby={formHeadingId}
       aria-busy={status === "sending"}
     >
-      <p className={`eyebrow ${dark ? "text-meadow" : "text-valley"}`}>
+      <p className={`eyebrow ${dark ? "text-tp-coral" : "text-tp-coral-deep"}`}>
         {requestedResource
           ? "Vales of the Humber buyer request"
           : "Vales of the Humber · Brampton VIP List"}
@@ -161,14 +161,14 @@ export function RegisterForm({
       <h2
         id={formHeadingId}
         className={`mt-2 font-serif text-2xl font-semibold leading-tight sm:text-3xl ${
-          dark ? "text-white" : "text-ink"
+          dark ? "text-white" : "text-tp-ink"
         }`}
       >
         {heading}
       </h2>
       <p
         className={`mt-2 text-xs leading-relaxed sm:text-sm ${
-          dark ? "text-white/75" : "text-muted"
+          dark ? "text-white/75" : "text-tp-muted"
         }`}
       >
         {subheading}
@@ -259,7 +259,9 @@ export function RegisterForm({
               <option
                 value=""
                 disabled
-                className={dark ? "bg-forest text-white" : "bg-white text-ink"}
+                className={
+                  dark ? "bg-tp-obsidian text-white" : "bg-white text-tp-ink"
+                }
               >
                 Select lot width
               </option>
@@ -268,7 +270,7 @@ export function RegisterForm({
                   key={option}
                   value={option}
                   className={
-                    dark ? "bg-forest text-white" : "bg-white text-ink"
+                    dark ? "bg-tp-obsidian text-white" : "bg-white text-tp-ink"
                   }
                 >
                   {option}
@@ -293,7 +295,7 @@ export function RegisterForm({
                   value=""
                   disabled
                   className={
-                    dark ? "bg-forest text-white" : "bg-white text-ink"
+                    dark ? "bg-tp-obsidian text-white" : "bg-white text-tp-ink"
                   }
                 >
                   Please select
@@ -303,7 +305,9 @@ export function RegisterForm({
                     key={option}
                     value={option}
                     className={
-                      dark ? "bg-forest text-white" : "bg-white text-ink"
+                      dark
+                        ? "bg-tp-obsidian text-white"
+                        : "bg-white text-tp-ink"
                     }
                   >
                     {option}
@@ -316,15 +320,15 @@ export function RegisterForm({
 
         {/* Required unselected REALTOR® radio group (maps directly to Navera's shared Sheet column G) */}
         <fieldset
-          className={`rounded-sm border px-3.5 py-2.5 ${
+          className={`rounded-none border px-3.5 py-2.5 ${
             dark
-              ? "border-white/20 bg-forest/50"
-              : "border-valley/20 bg-mist/60"
+              ? "border-white/20 bg-tp-obsidian/55"
+              : "border-tp-stone bg-tp-mist/70"
           }`}
         >
           <legend
             className={`px-1 text-xs font-semibold ${
-              dark ? "text-white/90" : "text-ink"
+              dark ? "text-white/90" : "text-tp-ink"
             }`}
           >
             Are you a REALTOR®? *
@@ -336,7 +340,9 @@ export function RegisterForm({
                 name="isRealtor"
                 value="no"
                 required
-                className={`h-4 w-4 ${dark ? "accent-meadow" : "accent-valley"}`}
+                className={`h-4 w-4 ${
+                  dark ? "accent-tp-cyan" : "accent-tp-cyan-deep"
+                }`}
               />
               <span>No</span>
             </label>
@@ -346,7 +352,9 @@ export function RegisterForm({
                 name="isRealtor"
                 value="yes"
                 required
-                className={`h-4 w-4 ${dark ? "accent-meadow" : "accent-valley"}`}
+                className={`h-4 w-4 ${
+                  dark ? "accent-tp-cyan" : "accent-tp-cyan-deep"
+                }`}
               />
               <span>Yes</span>
             </label>
@@ -370,7 +378,9 @@ export function RegisterForm({
                     key={option}
                     value={option}
                     className={
-                      dark ? "bg-forest text-white" : "bg-white text-ink"
+                      dark
+                        ? "bg-tp-obsidian text-white"
+                        : "bg-white text-tp-ink"
                     }
                   >
                     {option}
@@ -415,12 +425,12 @@ export function RegisterForm({
               name="consent"
               required
               className={`mt-0.5 h-4 w-4 shrink-0 ${
-                dark ? "accent-meadow" : "accent-valley"
+                dark ? "accent-tp-cyan" : "accent-tp-cyan-deep"
               }`}
             />
-            <span className={dark ? "text-white/80" : "text-muted"}>
+            <span className={dark ? "text-white/80" : "text-tp-muted"}>
               I agree to receive email and phone updates from{" "}
-              <strong className={dark ? "text-white" : "text-ink"}>
+              <strong className={dark ? "text-white" : "text-tp-ink"}>
                 {CONTACT.team}
               </strong>{" "}
               about Vales of the Humber Brampton by Trinity Point and have read
@@ -428,7 +438,7 @@ export function RegisterForm({
               <Link
                 href="/privacy-policy"
                 className={`underline underline-offset-2 ${
-                  dark ? "text-meadow" : "text-valley"
+                  dark ? "text-tp-cyan" : "text-tp-cyan-deep"
                 }`}
               >
                 Privacy Policy
@@ -443,10 +453,10 @@ export function RegisterForm({
                 type="checkbox"
                 name="smsConsent"
                 className={`mt-0.5 h-4 w-4 shrink-0 ${
-                  dark ? "accent-meadow" : "accent-valley"
+                  dark ? "accent-tp-cyan" : "accent-tp-cyan-deep"
                 }`}
               />
-              <span className={dark ? "text-white/70" : "text-muted"}>
+              <span className={dark ? "text-white/70" : "text-tp-muted"}>
                 Optional: Also send me SMS release-day alerts for Vales of the
                 Humber.
               </span>
@@ -457,7 +467,7 @@ export function RegisterForm({
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-sm border border-red-400/50 bg-red-950/60 px-3 py-2 text-xs text-red-100"
+            className="rounded-none border border-red-400/50 bg-red-950/60 px-3 py-2 text-xs text-red-100"
           >
             {errorMessage}
           </p>
@@ -466,11 +476,7 @@ export function RegisterForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm px-5 py-3.5 text-xs font-bold tracking-[0.14em] uppercase transition-colors disabled:opacity-60 ${
-            dark
-              ? "bg-meadow text-forest hover:bg-meadow-bright"
-              : "bg-valley text-white hover:bg-canopy"
-          }`}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-none bg-tp-cyan px-5 py-3.5 text-xs font-bold tracking-[0.14em] text-tp-obsidian uppercase transition-colors hover:bg-tp-cyan-hover disabled:opacity-60"
         >
           <span>
             {status === "sending"
@@ -484,7 +490,7 @@ export function RegisterForm({
 
         <p
           className={`text-[11px] leading-relaxed ${
-            dark ? "text-white/60" : "text-muted"
+            dark ? "text-white/60" : "text-tp-muted"
           }`}
         >
           Independent brokerage registration via {CONTACT.team} (

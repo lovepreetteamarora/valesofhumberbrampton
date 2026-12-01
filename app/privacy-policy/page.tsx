@@ -17,11 +17,11 @@ export default function PrivacyPolicyPage() {
       <SiteHeader />
       <main className="py-16 sm:py-20">
         <div className="article-prose mx-auto max-w-3xl px-5 sm:px-8">
-          <p className="eyebrow text-valley">Privacy &amp; Data Protection</p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+          <p className="eyebrow text-tp-coral-deep">Privacy &amp; Data Protection</p>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-tp-ink sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs text-tp-muted">
             Effective date:{" "}
             <time dateTime={DATES.modified}>{formatDate(DATES.modified)}</time>{" "}
             · {SITE_URL}

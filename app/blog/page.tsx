@@ -33,16 +33,16 @@ export default function BlogIndexPage() {
       <SiteHeader />
 
       <main>
-        <section className="bg-canopy py-16 text-white sm:py-20">
+        <section className="bg-tp-charcoal py-16 text-white sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-sage">
-              <Link href="/" className="hover:text-meadow">
+            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-tp-stone">
+              <Link href="/" className="hover:text-tp-cyan">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
               <span className="text-white">Blog &amp; Guides</span>
             </nav>
-            <p className="eyebrow text-meadow">
+            <p className="eyebrow text-tp-coral">
               The Vales of the Humber Journal
             </p>
             <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">
@@ -59,13 +59,13 @@ export default function BlogIndexPage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20">
+        <section className="bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <FilterableBlogGrid posts={POSTS} />
           </div>
         </section>
 
-        <section className="bg-mist py-16 sm:py-20">
+        <section className="bg-tp-mist py-16 sm:py-20">
           <div className="mx-auto max-w-3xl px-5 sm:px-8">
             <RegisterForm
               variant="light"

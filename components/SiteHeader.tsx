@@ -13,28 +13,10 @@ function BrandMark() {
       className="h-9 w-9 shrink-0"
       fill="none"
     >
-      <rect width="40" height="40" rx="8" fill="#2E5A36" />
-      <path
-        d="M6 27C11 20.5 16 17 21 18.2C25.5 19.3 29.5 15.8 34 12V30C34 32.2 32.2 34 30 34H10C7.8 34 6 32.2 6 30V27Z"
-        fill="#172B1C"
-      />
-      <path
-        d="M6 29C12.5 24.5 18.5 23.5 24 26C27.8 27.6 31 26.2 34 23.5V30C34 32.2 32.2 34 30 34H10C7.8 34 6 32.2 6 30V29Z"
-        fill="#D5E386"
-      />
-      <path
-        d="M12 14.5L20 8.5L28 14.5"
-        stroke="#D5E386"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M15.5 13.5V19M24.5 13.5V17"
-        stroke="#78C9D8"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
+      <rect width="40" height="40" rx="6" fill="#252B29" />
+      <path d="M7 29L15 12L20 22L25 12L33 29H7Z" fill="#78C9D8" />
+      <path d="M7 29L16 17L22 29H7Z" fill="#F69371" />
+      <path d="M18 29L25.5 16L33 29H18Z" fill="#D5E386" />
     </svg>
   );
 }
@@ -43,19 +25,19 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/15 bg-canopy/95 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-tp-obsidian/15 bg-tp-coral/96 text-tp-obsidian backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
           aria-label={`${PROJECT.longName} — Home`}
-          className="flex items-center gap-3 transition-opacity hover:opacity-90"
+          className="flex items-center gap-3 transition-opacity hover:opacity-85"
         >
           <BrandMark />
           <div className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold tracking-wide text-white sm:text-xl">
+            <span className="font-serif text-lg font-bold tracking-wide text-tp-obsidian sm:text-xl">
               Vales of the Humber
             </span>
-            <span className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-meadow uppercase">
+            <span className="mt-1 text-[10px] font-bold tracking-[0.16em] text-tp-obsidian/80 uppercase">
               by Trinity Point · Brampton
             </span>
           </div>
@@ -66,7 +48,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-[13px] font-medium text-white/85 transition-colors hover:text-meadow"
+              className="text-[13px] font-semibold text-tp-obsidian/90 transition-colors hover:text-white"
             >
               {item.label}
             </Link>
@@ -77,16 +59,18 @@ export function SiteHeader() {
           <a
             href={`tel:${CONTACT.phone}`}
             onClick={() => trackPhoneClick("header")}
-            className="hidden items-center gap-1.5 text-[13px] font-semibold text-sage transition-colors hover:text-white sm:inline-flex"
+            className="hidden items-center gap-1.5 text-[13px] font-bold text-tp-obsidian transition-colors hover:text-white sm:inline-flex"
           >
             <span>{CONTACT.phoneDisplay}</span>
           </a>
           <Link
             href="/#register"
-            className="inline-flex items-center gap-1.5 rounded-sm bg-meadow px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] text-forest uppercase transition-colors hover:bg-meadow-bright"
+            className="inline-flex items-center gap-1.5 rounded-none bg-tp-charcoal px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-tp-obsidian"
           >
             <span>VIP Access</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true" className="text-tp-cyan">
+              ↗
+            </span>
           </Link>
           <button
             type="button"
@@ -96,7 +80,7 @@ export function SiteHeader() {
             aria-label={
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="inline-flex items-center justify-center rounded-sm border border-white/30 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-meadow hover:text-meadow lg:hidden"
+            className="inline-flex cursor-pointer items-center justify-center rounded-none border border-tp-obsidian/40 px-3 py-2 text-xs font-bold text-tp-obsidian transition-colors hover:bg-tp-charcoal hover:text-white lg:hidden"
           >
             {menuOpen ? "Close" : "Menu"}
           </button>
@@ -107,7 +91,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-white/15 bg-forest px-5 py-6 lg:hidden"
+          className="border-t border-white/15 bg-tp-charcoal px-5 py-6 text-white lg:hidden"
         >
           <ul className="space-y-3.5">
             {NAV_LINKS.map((item) => (
@@ -115,7 +99,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block py-1 text-base font-medium text-white/90 hover:text-meadow"
+                  className="block py-1 text-base font-medium text-white/90 hover:text-tp-cyan"
                 >
                   {item.label}
                 </Link>
@@ -126,16 +110,16 @@ export function SiteHeader() {
             <a
               href={`tel:${CONTACT.phone}`}
               onClick={() => trackPhoneClick("mobile_menu")}
-              className="text-sm font-semibold text-meadow"
+              className="text-sm font-semibold text-tp-coral"
             >
               Call Team Arora: {CONTACT.phoneDisplay}
             </a>
             <Link
               href="/#register"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex justify-center rounded-sm bg-meadow px-4 py-3 text-xs font-bold tracking-[0.14em] text-forest uppercase"
+              className="inline-flex justify-center rounded-none bg-tp-cyan px-4 py-3 text-xs font-bold tracking-[0.14em] text-tp-obsidian uppercase"
             >
-              Register for Floor Plans & Pricing ↗
+              Register for Floor Plans &amp; Pricing ↗
             </Link>
           </div>
         </nav>

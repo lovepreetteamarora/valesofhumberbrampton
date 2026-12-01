@@ -42,16 +42,16 @@ export default function LocationPage() {
 
       <main>
         {/* Page Header */}
-        <section className="bg-canopy py-16 text-white sm:py-20">
+        <section className="bg-tp-charcoal py-16 text-white sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-sage">
-              <Link href="/" className="hover:text-meadow">
+            <nav aria-label="Breadcrumb" className="mb-5 text-xs text-tp-stone">
+              <Link href="/" className="hover:text-tp-cyan">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
               <span className="text-white">Location &amp; Transit</span>
             </nav>
-            <p className="eyebrow text-meadow">
+            <p className="eyebrow text-tp-coral">
               {ADDRESS.area} · Secondary Plan Area 50
             </p>
             <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">
@@ -69,13 +69,13 @@ export default function LocationPage() {
                 href={ADDRESS.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-meadow px-5 py-3 text-xs font-bold tracking-[0.14em] text-forest uppercase hover:bg-meadow-bright"
+                className="inline-flex items-center gap-2 rounded-none bg-tp-cyan px-5 py-3 text-xs font-bold tracking-[0.14em] text-tp-obsidian uppercase hover:bg-tp-cyan-hover"
               >
                 Open Intersection in Google Maps ↗
               </a>
               <a
                 href="#location-register"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/35 px-5 py-3 text-xs font-bold tracking-[0.14em] text-white uppercase hover:border-meadow hover:text-meadow"
+                className="inline-flex items-center gap-2 rounded-none border border-tp-coral px-5 py-3 text-xs font-bold tracking-[0.14em] text-tp-coral uppercase hover:bg-tp-coral hover:text-tp-obsidian"
               >
                 Request Official Site Plan ↓
               </a>
@@ -84,17 +84,17 @@ export default function LocationPage() {
         </section>
 
         {/* Interactive Explorer */}
-        <section className="bg-mist py-16 sm:py-20">
+        <section className="bg-tp-mist py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <AmenityExplorer />
           </div>
         </section>
 
         {/* Valley Lifestyle Visual + Commute Due Diligence + Registration */}
-        <section id="location-register" className="py-16 sm:py-20">
+        <section id="location-register" className="bg-white py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:items-start">
             <div className="space-y-6">
-              <div className="overflow-hidden rounded-sm border border-valley/20 bg-mist">
+              <div className="overflow-hidden border border-tp-stone bg-tp-mist">
                 <Image
                   src="/images/humber-valley-trails.jpg"
                   alt="Illustrative Humber River Valley trail framed by lush summer ravine trees in northeast Brampton"
@@ -104,22 +104,24 @@ export default function LocationPage() {
                   className="h-auto w-full"
                 />
               </div>
-              <p className="eyebrow text-valley">Neighbourhood Due Diligence</p>
-              <h2 className="font-serif text-4xl font-semibold text-ink">
+              <p className="eyebrow text-tp-coral-deep">
+                Neighbourhood Due Diligence
+              </p>
+              <h2 className="font-serif text-4xl font-semibold text-tp-ink">
                 How to evaluate Countryside &amp; McVean before launch day.
               </h2>
-              <p className="text-base leading-relaxed text-muted">
+              <p className="text-base leading-relaxed text-tp-muted">
                 Because {PROJECT.longName} sits at the junction of Brampton,
                 Caledon/Bolton, and Vaughan, buyers benefit from three municipal
                 economies at once: Vaughan’s Highway 7 and 427 employment hubs,
                 Brampton’s established Gore Meadows and Castlemore services, and
                 Caledon’s greenbelt recreation.
               </p>
-              <ul className="space-y-3 text-sm text-muted">
+              <ul className="space-y-3 text-sm text-tp-muted">
                 <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-valley" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tp-coral" />
                   <span>
-                    <strong className="text-ink">
+                    <strong className="text-tp-ink">
                       Test your peak-hour route:
                     </strong>{" "}
                     Drive east to Highway 50 / Highway 427 or south toward
@@ -128,9 +130,9 @@ export default function LocationPage() {
                   </span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-valley" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tp-cyan" />
                   <span>
-                    <strong className="text-ink">
+                    <strong className="text-tp-ink">
                       Confirm PDSB / DPCDSB school catchments:
                     </strong>{" "}
                     Always confirm exact assigned public and Catholic schools by
@@ -139,9 +141,9 @@ export default function LocationPage() {
                   </span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-valley" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tp-lime" />
                   <span>
-                    <strong className="text-ink">
+                    <strong className="text-tp-ink">
                       Compare neighbouring Peel &amp; GTA sites:
                     </strong>{" "}
                     Read our comparisons against{" "}
@@ -149,7 +151,7 @@ export default function LocationPage() {
                       href={RELATED_COMMUNITIES[1].url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-valley underline"
+                      className="font-semibold text-tp-cyan-deep underline"
                     >
                       Navera at Mayfield Village
                     </a>{" "}
@@ -158,7 +160,7 @@ export default function LocationPage() {
                       href={RELATED_COMMUNITIES[0].url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-valley underline"
+                      className="font-semibold text-tp-cyan-deep underline"
                     >
                       Orchard Park by Caivan
                     </a>{" "}
